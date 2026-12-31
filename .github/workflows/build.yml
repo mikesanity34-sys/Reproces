@@ -16,6 +16,8 @@ jobs:
           ZIP=$(find . -iname 'reprocessing-android*.zip' | head -n1)
           if [ -z "$ZIP" ]; then echo "::error::Upload reprocessing-android.zip to the repository"; exit 1; fi
           unzip -q "$ZIP" -d build
+          # Gradle is installed by the workflow, so the unused wrapper jar (which fails validation) is removed.
+          find build -name gradle-wrapper.jar -delete
 
       - name: Set up Java
         uses: actions/setup-java@v4
